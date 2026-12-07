@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 2 — Como uma postagem convence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: apoio de gravação para o 9º ano — direto, frases curtas, a instrutora conduz
+   IDEA: uma janela de navegador EFAF; voltar, avançar e recarregar comandam a aula
+   PICTURE: a postagem simulada com a marmita no micro-ondas e o adesivo de alerta
+   COLOUR and TYPE: verde, azul, rosa e amarelo EFAF sobre off-white; Instrument Sans + Bai Jamjuree
+   LAYOUT: postagem fixa à esquerda, painel de análise à direita; empilha abaixo de 760px */
+:root{color-scheme:light;--verde:#6bbd4a;--azul:#2c98d4;--rosa:#d649c5;--amar:#eeb637;--ink:#19151e;--off:#f9f9f9;--vt:#368218;--at:#1870a5;--rt:#b5369e;--muted:#6a6474}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(15px,min(1.12vw,2.05vh),21px)}
+body{margin:0;min-height:100vh;padding:1rem;color:var(--ink);font:400 1rem/1.5 "Bai Jamjuree",system-ui,sans-serif;overflow-x:clip;
+ background:linear-gradient(rgba(255,255,255,.32) 1px,transparent 1px) 0 0/2.6rem 2.6rem,linear-gradient(90deg,rgba(255,255,255,.32) 1px,transparent 1px) 0 0/2.6rem 2.6rem,linear-gradient(110deg,#ffe1f6,#c3cdf5 50%,#57a7f1) fixed}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--at);outline-offset:3px}
+[hidden]{display:none!important}
+@keyframes fade{from{opacity:0;transform:translateY(.4rem)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     EDITE AQUI: todos os textos da aula ficam neste bloco.
+     Trechos destacáveis usam chaves: {id:texto}. O "id" liga o
+     trecho às marcas das categorias (campo "alvo"). Chaves podem
+     ficar umas dentro das outras, como no argumento.
+     ============================================================ -->
+<script>
+window.CONTEUDO = {
+  aula: "Educação Midiática com IA · Aula 2",
+  perfil: { nome: "Notícias do Pátio", usuario: "@noticiasdopatio", tempo: "2 h", iniciais: "NP" },
+  selo: "Postagem simulada para a aula",
+  manchete: "O {perigo:perigo} {escondido:escondido} no micro-ondas da sua escola: {leia:leia antes} de esquentar o lanche!",
+  texto: "{tese:A escola deveria retirar o micro-ondas.} {argumento:{verificavel:O aparelho usa radiação para aquecer a comida} e, {conector:por isso}, {risco:colocaria em risco quem esquenta o lanche} ali.}",
+  perguntaAbertura: "O que vocês esperam encontrar quando abrirem esta postagem?",
+  textoVazio: "Escolha uma categoria para destacar na postagem.",
+  // true: a explicação aparece só depois do clique em "Revelar explicação". false: aparece junto com a pergunta.
+  explicacaoNoClique: true,
+  categorias: [
+    { id: "tese", nome: "Tese", cor: "#6bbd4a", tint: "#e2f3da", linha: "#368218",
+      pergunta: "O que a publicação defende?",
+      explicacao: "A publicação defende a retirada do aparelho da escola.",
+      marcas: [ { alvo: "tese", rotulo: "Tese" } ] },
+    { id: "argumento", nome: "Argumento", cor: "#2c98d4", tint: "#d5eaf7", linha: "#1870a5",
+      pergunta: "Que razão a publicação usa para defender a retirada?",
+      explicacao: "O texto apresenta o uso de radiação como razão para afirmar que há risco.",
+      marcas: [ { alvo: "argumento", rotulo: "Argumento" },
+                { alvo: "conector", rotulo: "Por isso · liga razão e conclusão", enfase: true } ] },
+    { id: "evidencia", nome: "Evidência", cor: "#eeb637", tint: "#fcefcf", linha: "#8a5d00",
+      pergunta: "O que o texto apresenta para sustentar a alegação de risco?",
+      explicacao: "A postagem informa que o aparelho usa radiação, mas não apresenta dado, fonte ou teste que demonstre o risco alegado.",
+      marcas: [ { alvo: "verificavel", rotulo: "Informação verificável" },
+                { alvo: "risco", rotulo: "Alegação de risco · precisa de evidência", tracejado: true } ] },
+    { id: "recurso", nome: "Recurso persuasivo", cor: "#d649c5", tint: "#f8dcf3", linha: "#b5369e",
+      pergunta: "Que reação essas escolhas tentam provocar antes da leitura?",
+      explicacao: "Elas criam a expectativa de perigo e incentivam o clique.",
+      marcas: [ { alvo: "perigo", rotulo: "Perigo · medo" },
+                { alvo: "escondido", rotulo: "Escondido · promessa de revelação" },
+                { alvo: "leia", rotulo: "Leia antes · urgência" },
+                { alvo: "alerta", rotulo: "Alerta · reforço visual da sensação de risco" } ] }
+  ],
+  manchetes: {
+    titulo: "Duas manchetes, o mesmo tema",
+    tema: "Tema: micro-ondas",
+    a: { tag: "Caça-cliques simulado — exercício", botao: "Mostrar caça-cliques",
+         texto: "O {segredo:segredo assustador} do micro-ondas que vai fazer você repensar seu almoço!",
+         alvo: "segredo", rotulo: "Promessa de revelação + medo" },
+    b: { tag: "Chamada para a investigação", botao: "Mostrar chamada",
+         texto: "{pergunta:O que acontece com a comida quando ela é aquecida no micro-ondas?}",
+         alvo: "pergunta", rotulo: "Pergunta específica" },
+    pergunta: "O que mudou entre as duas chamadas?",
+    explicacao: "A primeira promete uma revelação e tenta provocar medo. A segunda diz o que será investigado e cria curiosidade sem antecipar uma conclusão."
+  },
+  fechamento: {
+    selo: "Mão na Massa",
+    titulo: "Agora é a vez de vocês",
+    passos: [
+      "Voltem à postagem e registrem o que ela defende, como tenta convencer e o que oferece como evidência.",
+      "Retomem o tema da Aula 1 e escrevam duas manchetes: um caça-cliques simulado e uma chamada para a investigação.",
+      "Expliquem o que mudou entre as duas versões."
+    ],
+    origem: "Google Docs da Aula 1",
+    secao: "Aula 2 — Análise e produção de manchetes",
+    campos: [ "Análise do site", "Minhas manchetes", "Comentário sobre as escolhas" ],
+    nota: "A produção fica registrada no Google Docs.",
+    pergunta: "Se essa postagem circulasse entre as famílias da escola, quem poderia ser afetado e que esclarecimento ajudaria a comunidade?"
+  }
+};
+</script>
+
+<style>
+.win{position:relative;max-width:82rem;margin:0 auto;height:calc(100vh - 2rem);display:flex;flex-direction:column;background:var(--off);border:2px solid var(--rosa);border-radius:1rem}
+.win::before{content:"";position:absolute;inset:0;transform:translate(.7rem,-.7rem);background:linear-gradient(90deg,#a4cd45,#e6e000);border-radius:1rem;z-index:-1}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--rosa);padding:.45rem 1.1rem;border-radius:.85rem .85rem 0 0;font:600 .95rem/1.2 "Instrument Sans",sans-serif}
+.bar svg{width:4rem;height:1.1rem;flex:none}
+.tool{display:flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-bottom:2px solid var(--rosa);background:#fff}
+.ib{width:max(44px,2.6rem);height:max(44px,2.6rem);flex:none;display:grid;place-items:center;border:0;background:none;border-radius:.6rem;color:var(--rt)}
+.ib:hover{background:#fbe6f7}.ib svg{width:1.4rem;height:1.4rem}
+.addr{position:relative;flex:1;display:flex;align-items:center;gap:.2rem;border:2px solid var(--rosa);border-radius:99px;padding:.2rem .3rem .2rem .9rem;overflow-x:auto;scrollbar-width:none}
+.pre{color:var(--muted);font-size:.9rem;white-space:nowrap;margin-right:.2rem}
+.tab{flex:none;border:0;background:none;border-radius:99px;padding:.45rem .9rem;font:600 .92rem "Instrument Sans",sans-serif;white-space:nowrap}
+.tab:hover{background:#fbe6f7}.tab[aria-current=step]{background:var(--rosa)}
+.main{flex:1;overflow:auto;padding:1.3rem clamp(1rem,2.5vw,2.4rem) 1.6rem}
+.scr,.pp{animation:fade .35s ease-out}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:max(44px,2.8rem);padding:.55rem 1.3rem;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:var(--off);font:600 1.02rem "Instrument Sans",sans-serif;transition:background .2s}
+.btn:hover{background:#3d3546}.btn.sec{background:#fff;color:var(--ink)}.btn.sec:hover{background:#f1edf4}
+.chip{display:inline-flex;align-items:center;font:600 .85rem/1 "Instrument Sans",sans-serif;padding:.42rem .8rem;border-radius:99px;border:1.5px solid var(--ink);background:var(--c,#fff);white-space:nowrap}
+.card{background:#fff;border:2px solid var(--ink);border-radius:1rem;padding:1.2rem 1.3rem}
+.big{font:600 1.5rem/1.28 "Instrument Sans",sans-serif;margin-top:.8rem;text-wrap:balance}
+.h2{font:700 2.1rem/1.1 "Instrument Sans",sans-serif;letter-spacing:-.015em;text-wrap:balance}
+</style>
+
+<div class="win">
+  <div class="bar">
+    <span id="ttl"></span>
+    <svg viewBox="0 0 66 18" fill="none" stroke="#19151e" stroke-width="2" aria-hidden="true"><path d="M2 9h14M51 2l12 14M63 2 51 16"/><circle cx="33" cy="9" r="7"/></svg>
+  </div>
+  <nav class="tool" aria-label="Navegação da aula">
+    <button class="ib" id="voltar" type="button" title="Voltar (←)" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+    <button class="ib" id="avancar" type="button" title="Avançar um passo (→)" aria-label="Avançar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+    <button class="ib" id="reiniciar" type="button" title="Recomeçar a demonstração" aria-label="Recomeçar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+    <div class="addr">
+      <span class="pre">aula-2 /</span>
+      <button class="tab" type="button" data-go="1">A postagem</button>
+      <button class="tab" type="button" data-go="2">O que observar?</button>
+      <button class="tab" type="button" data-go="3">Duas manchetes</button>
+      <button class="tab" type="button" data-go="4">Agora é a vez de vocês</button>
+    </div>
+  </nav>
+
+  <main class="main" id="main">
+
+<style>
+.pv{display:grid;grid-template-columns:minmax(0,42rem) minmax(0,1fr);gap:clamp(1.2rem,2.5vw,2.6rem);max-width:78rem;margin:0 auto;align-items:start}
+.post{background:#fff;border:2px solid var(--ink);border-radius:1rem;padding:.95rem 1.4rem .8rem;box-shadow:.4rem .4rem 0 var(--ink)}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.av{width:2.6rem;height:2.6rem;flex:none;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(135deg,var(--verde),var(--azul));display:grid;place-items:center;font:700 .9rem "Instrument Sans",sans-serif}
+.pn b{display:block;font:600 1rem/1.2 "Instrument Sans",sans-serif}.pn span{color:var(--muted);font-size:.88rem}
+.sim{margin-left:auto;font-size:max(13px,.78rem);font-weight:500;color:var(--muted);border:1.5px dashed #b4aebb;border-radius:99px;padding:.15rem .65rem;white-space:nowrap}
+.hd{font:700 1.7rem/1.95 "Instrument Sans",sans-serif;letter-spacing:-.01em;padding-top:.95rem;margin:0 0 .45rem;transition:color .3s}
+.img{position:relative;aspect-ratio:7/2}
+.img>svg{display:block;width:100%;height:100%;border:2px solid var(--ink);border-radius:.8rem;transition:opacity .3s}
+.alerta{position:absolute;left:49.5%;top:5%;width:12.5%;aspect-ratio:1;transition:opacity .3s}
+.stk{width:100%;height:100%;transform:rotate(-8deg);border-radius:.6rem;outline:3px solid transparent;outline-offset:3px;transition:outline-color .3s,background-color .3s}
+.stk svg{display:block;width:100%;height:100%}
+.alerta[data-on] .stk{outline-color:var(--line);background:var(--tint)}
+.post[data-mode] .img>svg,.post[data-mode] .alerta:not([data-on]){opacity:.42}
+.txt{position:relative;margin-top:.35rem}
+.txt-in{font-size:1.15rem;line-height:2.4;padding-top:.9rem;opacity:0;visibility:hidden;transition:opacity .45s,color .3s}
+.post.open .txt-in{opacity:1;visibility:visible}
+.abrir{white-space:nowrap;position:absolute;left:50%;top:55%;transform:translate(-50%,-50%)}
+.post.open .abrir{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:.35rem;padding-top:.55rem;border-top:1.5px solid #ece8f0;color:var(--muted);font-size:.88rem}
+.acts span{display:inline-flex;align-items:center;gap:.35rem}.acts svg{width:1.15rem;height:1.15rem}
+.post[data-mode] .hd,.post[data-mode] .txt-in{color:var(--muted)}
+.hl{position:relative;border-radius:.3rem;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .3s,box-shadow .3s,border-color .3s,color .3s}
+.hl.tr{border:2px dashed transparent}
+.hl[data-on]{background:var(--tint);box-shadow:0 0 0 1px var(--tint),0 0 0 3px var(--line);color:var(--ink)}
+.hl[data-on][data-st=dash]{border-color:var(--line);box-shadow:none;background:#fffaf0}
+.hl[data-on][data-em]{background:var(--chip);box-shadow:0 0 0 1px var(--chip),0 0 0 3px var(--ink);text-decoration:underline 3px;text-underline-offset:.22em}
+.lb{position:absolute;left:-2px;top:0;z-index:3;white-space:nowrap;font:600 max(13px,.74rem)/1 "Instrument Sans",sans-serif;letter-spacing:0;text-decoration:none;color:var(--ink);background:var(--chip,#fff);border:1.5px solid var(--ink);border-radius:99px;padding:.22rem .55rem;pointer-events:none;
+ opacity:0;visibility:hidden;transform:translateY(calc(-100% + .35rem));transition:opacity .25s,transform .25s,visibility 0s .25s}
+[data-on]>.lb{opacity:1;visibility:visible;transform:translateY(calc(-100% - .4rem));transition:opacity .25s,transform .25s,visibility 0s}
+.alerta>.lb{left:50%;top:100%;transform:translate(-50%,-.2rem)}
+.alerta[data-on]>.lb{transform:translate(-50%,.4rem)}
+.panel{display:flex;flex-direction:column;gap:1rem}
+.pause .chip{--c:var(--amar)}
+.ctrls{display:grid;gap:.55rem}
+.ct{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;min-height:max(44px,3.1rem);padding:.4rem .9rem .4rem .45rem;border:2px solid var(--ink);border-radius:.8rem;background:#fff;font:600 1.12rem "Instrument Sans",sans-serif;transition:background .2s,box-shadow .2s,transform .2s}
+.ct i{width:2.1rem;height:2.1rem;flex:none;border-radius:.55rem;border:2px solid var(--ink);background:var(--c);display:grid;place-items:center;font-style:normal;font-size:.95rem}
+.ct:hover{background:#f6f3f8}
+.ct[aria-pressed=true]{background:var(--c);box-shadow:.25rem .25rem 0 var(--ink);transform:translate(-.1rem,-.1rem)}
+.ct[aria-pressed=true] i{background:#fff}
+.qc{min-height:12rem}
+.qc .ex{margin-top:.9rem;padding:.8rem 1rem;border-radius:.7rem;background:var(--tint);font-size:1.1rem;line-height:1.45;animation:fade .3s ease-out}
+.qc .btn{margin-top:1rem}
+.empty{color:var(--muted);font-size:1.05rem}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.hint{font-size:max(13px,.8rem);color:var(--muted)}
+</style>
+    <section class="scr pv" id="pv" aria-label="A postagem">
+      <article class="post" id="post">
+        <header class="ph">
+          <span class="av" id="pini" aria-hidden="true"></span>
+          <span class="pn"><b id="pnome"></b><span id="puser"></span></span>
+          <span class="sim" id="selo"></span>
+        </header>
+        <h1 class="hd" id="hd"></h1>
+        <div class="img">
+          <svg viewBox="0 0 700 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: uma marmita dentro de um forno de micro-ondas">
+            <defs>
+              <linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8e2ed"/><stop offset="1" stop-color="#70bbd4"/></linearGradient>
+              <pattern id="gG" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#fff" stroke-opacity=".5"/></pattern>
+              <radialGradient id="gL" cx=".5" cy=".8" r=".75"><stop offset="0" stop-color="#eeb637" stop-opacity=".9"/><stop offset="1" stop-color="#2b2236" stop-opacity="0"/></radialGradient>
+              <linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57a7f1"/><stop offset="1" stop-color="#2c98d4"/></linearGradient>
+            </defs>
+            <rect width="700" height="200" fill="url(#gF)"/><rect width="700" height="200" fill="url(#gG)"/>
+            <g stroke="#1870a5" stroke-width="2" fill="none" opacity=".55"><path d="M182 18v160M176 18h12M176 178h12M200 194h300M200 189v10M500 189v10"/></g>
+            <path d="M110 34Q115 66 146 70Q115 74 110 106Q105 74 74 70Q105 66 110 34Z" fill="#eeb637" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+            <g stroke="#a4cd45" stroke-width="5" stroke-linecap="round"><path d="M600 98v44M578 120h44M584 104l32 32M616 104l-32 32"/></g>
+            <rect x="210" y="28" width="300" height="160" rx="16" fill="#19151e"/>
+            <rect x="225" y="176" width="30" height="12" rx="3" fill="#19151e"/><rect x="445" y="176" width="30" height="12" rx="3" fill="#19151e"/>
+            <rect x="200" y="18" width="300" height="160" rx="16" fill="#f9f9f9" stroke="#19151e" stroke-width="4"/>
+            <rect x="216" y="34" width="200" height="128" rx="10" fill="#2b2236" stroke="#19151e" stroke-width="4"/>
+            <rect x="216" y="34" width="200" height="128" rx="10" fill="url(#gL)"/>
+            <ellipse cx="312" cy="146" rx="78" ry="9" fill="#8d8798" stroke="#19151e" stroke-width="3"/>
+            <rect x="262" y="104" width="100" height="40" rx="8" fill="url(#gM)" stroke="#19151e" stroke-width="3.5"/>
+            <rect x="256" y="95" width="112" height="13" rx="5" fill="#b8e2ed" stroke="#19151e" stroke-width="3.5"/>
+            <rect x="250" y="99" width="10" height="16" rx="2" fill="#eeb637" stroke="#19151e" stroke-width="2.5"/><rect x="364" y="99" width="10" height="16" rx="2" fill="#eeb637" stroke="#19151e" stroke-width="2.5"/>
+            <g fill="none" stroke="#f9f9f9" stroke-width="3.5" stroke-linecap="round" opacity=".85"><path d="M288 88c-7-8 7-14 0-22s7-14 0-20"/><path d="M312 86c-7-8 7-14 0-22s7-14 0-20"/><path d="M336 88c-7-8 7-14 0-22s7-14 0-20"/></g>
+            <path d="M232 48h38l-38 48z" fill="#fff" opacity=".1"/>
+            <rect x="402" y="56" width="7" height="84" rx="3" fill="#d649c5" stroke="#19151e" stroke-width="2"/>
+            <rect x="438" y="40" width="46" height="24" rx="4" fill="#19151e"/><text x="461" y="57" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#a4cd45">1:30</text>
+            <g stroke="#19151e" stroke-width="2.5"><circle cx="449" cy="84" r="8" fill="#f9f9f9"/><circle cx="473" cy="84" r="8" fill="#d649c5"/><circle cx="449" cy="106" r="8" fill="#f9f9f9"/><circle cx="473" cy="106" r="8" fill="#2c98d4"/><rect x="438" y="124" width="46" height="18" rx="9" fill="#6bbd4a"/><path d="M442 154h38M442 161h38M442 168h38" fill="none"/></g>
+          </svg>
+          <div class="alerta" data-k="alerta">
+            <div class="stk">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Símbolo de alerta sobreposto à imagem">
+                <path d="M53 13 97 92H9Z" fill="#19151e" opacity=".22" stroke="#19151e" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M50 8 94 87H6Z" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
+                <path d="M50 8 94 87H6Z" fill="#eeb637" stroke="#19151e" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="45" y="33" width="10" height="31" rx="5" fill="#19151e"/><circle cx="50" cy="75" r="6" fill="#19151e"/>
+              </svg>
+            </div>
+            <span class="lb"></span>
+          </div>
+        </div>
+        <div class="txt">
+          <p class="txt-in" id="txtIn"></p>
+          <button class="btn abrir" id="abrir" type="button">Abrir postagem</button>
+        </div>
+        <footer class="acts" aria-hidden="true">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>1,2 mil</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>348</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v2"/></svg>Compartilhar</span>
+        </footer>
+      </article>
+
+      <div class="panel">
+        <div class="pp" id="p1">
+          <div class="card pause">
+            <span class="chip">Pausa</span>
+            <p class="big" id="pq"></p>
+          </div>
+          <button class="btn" id="obs" type="button" style="margin-top:1rem" hidden>O que observar? →</button>
+        </div>
+
+        <div class="pp panel" id="p2" hidden>
+          <h2 class="h2" style="font-size:1.6rem">O que observar?</h2>
+          <div class="ctrls" id="ctrls" role="group" aria-label="Categorias de análise"></div>
+          <div class="card qc" id="qc" aria-live="polite"></div>
+          <div class="prow">
+            <button class="btn sec" id="limpar" type="button">Limpar destaques</button>
+            <span class="hint">Teclas 1–4 escolhem · Esc limpa · → avança</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<style>
+.s3,.s4{max-width:78rem;margin:0 auto;display:grid;gap:1.2rem}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.mc{background:#fff;border:2px solid var(--ink);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;box-shadow:.35rem .35rem 0 var(--ink)}
+.mc .top{padding:.6rem 1.1rem;background:var(--c);border-bottom:2px solid var(--ink);font:600 1rem "Instrument Sans",sans-serif}
+.mc .bd{flex:1;display:grid;align-items:center;padding:1rem 1.3rem 1.3rem;min-height:13rem}
+.mh{font:700 1.85rem/1.95 "Instrument Sans",sans-serif;letter-spacing:-.01em;padding-top:1rem;animation:fade .35s ease-out;text-wrap:balance}
+.hold{display:grid;place-items:center;height:100%;min-height:10rem;border:2px dashed #b4aebb;border-radius:.8rem}
+.cmp{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
+.cmp .big{margin:0;flex:1 1 18rem}
+.cmp .ex{flex:1 1 100%;font-size:1.15rem;line-height:1.5;padding:.9rem 1.1rem;border-radius:.7rem;background:#f1edf4;animation:fade .3s ease-out}
+</style>
+    <section class="scr s3" id="s3" hidden aria-labelledby="t3">
+      <div class="head"><h2 class="h2" id="t3"></h2><span class="chip" id="tema" style="--c:#b8e2ed"></span></div>
+      <div class="duo">
+        <article class="mc" id="mcA" style="--c:#d649c5"><div class="top" id="tagA"></div><div class="bd"><div class="hold" id="holdA"><button class="btn sec" id="btnA" type="button"></button></div><p class="mh" id="mhA" hidden></p></div></article>
+        <article class="mc" id="mcB" style="--c:#2c98d4"><div class="top" id="tagB"></div><div class="bd"><div class="hold" id="holdB"><button class="btn sec" id="btnB" type="button"></button></div><p class="mh" id="mhB" hidden></p></div></article>
+      </div>
+      <div class="card cmp">
+        <p class="big" id="cq"></p>
+        <button class="btn" id="btnC" type="button">Revelar comparação</button>
+        <p class="ex" id="cex" hidden></p>
+      </div>
+    </section>
+
+<style>
+.g4{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.steps li{display:flex;gap:1rem;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:1rem;padding:1rem 1.2rem;font-size:1.12rem;line-height:1.45}
+.steps .n{flex:none;width:2.4rem;height:2.4rem;border-radius:.7rem;border:2px solid var(--ink);display:grid;place-items:center;font:700 1.15rem "Instrument Sans",sans-serif;background:var(--c)}
+.col{display:grid;gap:1.2rem}
+.doc h3{display:flex;align-items:center;gap:.6rem;font:600 1.2rem "Instrument Sans",sans-serif}
+.doc h3 svg{width:1.8rem;height:1.8rem;flex:none}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.8rem;font-weight:600}
+.crumb span{padding:.35rem .7rem;border-radius:.5rem;background:#e3f0fa;border:1.5px solid var(--at)}
+.flds{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.45rem}
+.flds li{display:flex;align-items:center;gap:.8rem;padding:.5rem .8rem;border:1.5px solid #d9d4de;border-radius:.6rem;font-weight:500}
+.flds li::after{content:"";flex:1;border-bottom:2px dashed #cfc9d6;margin-top:.6rem}
+.doc .nt{margin-top:.7rem;color:var(--muted);font-size:.95rem}
+.mm{background:var(--amar);border:2px solid var(--ink);border-radius:1rem;padding:1.2rem 1.4rem;box-shadow:.35rem .35rem 0 var(--ink)}
+.mm .chip{--c:#fff}
+.mm p{font:600 1.35rem/1.32 "Instrument Sans",sans-serif;margin-top:.7rem;text-wrap:balance}
+@media (max-width:760px){
+ body{padding:.5rem}.win{height:auto;min-height:calc(100vh - 1rem)}.win::before{display:none}.main{overflow:visible}
+ .pv,.duo,.g4{grid-template-columns:minmax(0,1fr)}
+ .bar svg,.pre{display:none}.hd{font-size:1.4rem}.mh{font-size:1.45rem}.h2{font-size:1.65rem}.big{font-size:1.3rem}
+ .post{padding:.9rem 1rem .8rem}.mc .bd{min-height:10rem}
+}
+</style>
+    <section class="scr s4" id="s4" hidden aria-labelledby="t4">
+      <div class="head"><span class="chip" id="mmselo" style="--c:var(--verde)"></span><h2 class="h2" id="t4"></h2></div>
+      <div class="g4">
+        <ol class="steps" id="steps"></ol>
+        <div class="col">
+          <div class="card doc">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="#1870a5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="#e3f0fa"/><path d="M15 2v5h5M9 12h8M9 16h8"/></svg>Onde guardar</h3>
+            <div class="crumb"><span id="orig"></span><b aria-label="dentro de">→</b><span id="sec"></span></div>
+            <ul class="flds" id="flds"></ul>
+            <p class="nt" id="nota"></p>
+          </div>
+          <div class="mm"><span class="chip">Para pensar</span><p id="mmq"></p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+const C = window.CONTEUDO, M = C.manchetes, F = C.fechamento;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const HASH = [null, "postagem", "observar", "manchetes", "vez-de-voces"];
+
+function marcar(str) {
+  let out = "", i = 0, depth = 0, m;
+  const re = /\{([a-zA-Z0-9-]+):|\}/g;
+  while ((m = re.exec(str))) {
+    out += esc(str.slice(i, m.index));
+    if (m[1]) { out += `<span class="hl" data-k="${esc(m[1])}"><span class="lb"></span>`; depth++; }
+    else if (depth > 0) { out += "</span>"; depth--; }
+    else out += "}";
+    i = re.lastIndex;
+  }
+  out += esc(str.slice(i));
+  while (depth-- > 0) out += "</span>";
+  return out;
+}
+
+const post = $("#post"), mhA = $("#mhA"), mhB = $("#mhB");
+const st = { tela: 1, aberta: false, modo: null, expl: false, a: false, b: false, cmp: false };
+
+$("#ttl").textContent = C.aula;
+$("#pini").textContent = C.perfil.iniciais;
+$("#pnome").textContent = C.perfil.nome;
+$("#puser").textContent = `${C.perfil.usuario} · ${C.perfil.tempo}`;
+$("#selo").textContent = C.selo;
+$("#hd").innerHTML = marcar(C.manchete);
+$("#txtIn").innerHTML = marcar(C.texto);
+$("#pq").textContent = C.perguntaAbertura;
+C.categorias.forEach(c => c.marcas.forEach(m => { if (m.tracejado) post.querySelector(`[data-k="${CSS.escape(m.alvo)}"]`)?.classList.add("tr"); }));
+$("#ctrls").innerHTML = C.categorias.map((c, i) =>
+  `<button class="ct" type="button" data-cat="${esc(c.id)}" aria-pressed="false" style="--c:${esc(c.cor)}"><i>${i + 1}</i>${esc(c.nome)}</button>`).join("");
+$("#t3").textContent = M.titulo; $("#tema").textContent = M.tema;
+$("#tagA").textContent = M.a.tag; $("#btnA").textContent = M.a.botao; mhA.innerHTML = marcar(M.a.texto);
+$("#tagB").textContent = M.b.tag; $("#btnB").textContent = M.b.botao; mhB.innerHTML = marcar(M.b.texto);
+$("#cq").textContent = M.pergunta; $("#cex").textContent = M.explicacao;
+$("#mmselo").textContent = F.selo; $("#t4").textContent = F.titulo;
+const cores = ["var(--verde)", "var(--azul)", "var(--rosa)"];
+$("#steps").innerHTML = F.passos.map((p, i) => `<li><span class="n" style="--c:${cores[i % 3]}">${i + 1}</span><span>${esc(p)}</span></li>`).join("");
+$("#orig").textContent = F.origem; $("#sec").textContent = F.secao;
+$("#flds").innerHTML = F.campos.map(c => `<li>${esc(c)}</li>`).join("");
+$("#nota").textContent = F.nota; $("#mmq").textContent = F.pergunta;
+
+function limpar(root) {
+  $$("[data-k]", root).forEach(el => { el.removeAttribute("data-on"); el.removeAttribute("data-st"); el.removeAttribute("data-em"); });
+}
+function ligar(root, alvo, c, m) {
+  const el = root.querySelector(`[data-k="${CSS.escape(alvo)}"]`);
+  if (!el) return;
+  el.style.setProperty("--tint", c.tint); el.style.setProperty("--line", c.linha); el.style.setProperty("--chip", c.cor);
+  if (m.tracejado) el.setAttribute("data-st", "dash");
+  if (m.enfase) el.setAttribute("data-em", "");
+  el.querySelector(":scope>.lb").textContent = m.rotulo;
+  el.setAttribute("data-on", "");
+}
+// evita rótulos sobrepostos ou saindo da área
+function ajustar(root) {
+  const box = root.getBoundingClientRect(), placed = [];
+  $$("[data-on]>.lb", root).filter(l => !l.closest(".alerta")).forEach(l => {
+    l.style.marginLeft = "0px";
+    const r = l.getBoundingClientRect();
+    if (!r.width) return;
+    let dx = 0;
+    for (const p of placed) if (Math.abs(p.top - r.top) < 10 && r.left + dx < p.right + 6 && r.right + dx > p.left - 6) dx = p.right + 6 - r.left;
+    if (r.right + dx > box.right - 6) dx = box.right - 6 - r.right;
+    if (r.left + dx < box.left + 4) dx = box.left + 4 - r.left;
+    l.style.marginLeft = dx + "px";
+    placed.push({ top: r.top, left: r.left + dx, right: r.right + dx });
+  });
+}
+const ajustarTudo = () => { ajustar(post); ajustar($("#mcA")); ajustar($("#mcB")); };
+
+function abrir() {
+  st.aberta = true; post.classList.add("open"); $("#obs").hidden = false;
+}
+function setModo(k) {
+  st.modo = k; st.expl = !C.explicacaoNoClique;
+  limpar(post);
+  const c = C.categorias.find(x => x.id === k);
+  if (c) { post.dataset.mode = k; c.marcas.forEach(m => ligar(post, m.alvo, c, m)); }
+  else post.removeAttribute("data-mode");
+  $$(".ct").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === k)));
+  desenharPergunta();
+  requestAnimationFrame(() => ajustar(post));
+}
+function desenharPergunta() {
+  const qc = $("#qc"), c = C.categorias.find(x => x.id === st.modo);
+  if (!c) { qc.innerHTML = `<p class="empty">${esc(C.textoVazio)}</p>`; return; }
+  qc.style.setProperty("--c", c.cor); qc.style.setProperty("--tint", c.tint);
+  qc.innerHTML = `<span class="chip">${esc(c.nome)}</span><p class="big">${esc(c.pergunta)}</p>` +
+    (st.expl ? `<p class="ex">${esc(c.explicacao)}</p>` : `<button class="btn sec" id="rev" type="button">Revelar explicação</button>`);
+}
+function revelar() { st.expl = true; desenharPergunta(); }
+
+function mostrar(x) {
+  st[x] = true;
+  const X = x.toUpperCase();
+  $("#hold" + X).hidden = true; $("#mh" + X).hidden = false;
+}
+const corA = { cor: "#d649c5", tint: "#f8dcf3", linha: "#b5369e" }, corB = { cor: "#2c98d4", tint: "#d5eaf7", linha: "#1870a5" };
+function comparar() {
+  if (!st.a) mostrar("a");
+  if (!st.b) mostrar("b");
+  st.cmp = true;
+  ligar(mhA, M.a.alvo, corA, { rotulo: M.a.rotulo });
+  ligar(mhB, M.b.alvo, corB, { rotulo: M.b.rotulo });
+  $("#cex").hidden = false; $("#btnC").hidden = true;
+  requestAnimationFrame(ajustarTudo);
+}
+
+function go(n, doHash) {
+  st.tela = n;
+  if (n === 2 && !st.aberta) abrir();
+  if (n === 1 && st.modo) setModo(null);
+  $("#pv").hidden = n > 2; $("#s3").hidden = n !== 3; $("#s4").hidden = n !== 4;
+  $("#p1").hidden = n !== 1; $("#p2").hidden = n !== 2;
+  $$(".tab").forEach(t => +t.dataset.go === n ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current"));
+  const at = $(".tab[aria-current]"), ad = $(".addr");
+  if (at && (at.offsetLeft < ad.scrollLeft || at.offsetLeft + at.offsetWidth > ad.scrollLeft + ad.clientWidth)) ad.scrollLeft = at.offsetLeft - 12;
+  $("#main").scrollTop = 0;
+  if (doHash !== false) { try { if (location.hash.slice(1) !== HASH[n]) location.hash = HASH[n]; } catch (e) {} }
+  requestAnimationFrame(ajustarTudo);
+}
+function passo() {
+  if (st.tela === 1) return st.aberta ? go(2) : abrir();
+  if (st.tela === 2) {
+    const ids = C.categorias.map(c => c.id), i = ids.indexOf(st.modo);
+    if (st.modo && !st.expl) return revelar();
+    return i < ids.length - 1 ? setModo(ids[i + 1]) : go(3);
+  }
+  if (st.tela === 3) {
+    if (!st.a) return mostrar("a");
+    if (!st.b) return mostrar("b");
+    return st.cmp ? go(4) : comparar();
+  }
+}
+function reiniciar() {
+  Object.assign(st, { aberta: false, a: false, b: false, cmp: false });
+  post.classList.remove("open"); $("#obs").hidden = true;
+  setModo(null);
+  ["A", "B"].forEach(X => { $("#hold" + X).hidden = false; $("#mh" + X).hidden = true; });
+  limpar(mhA); limpar(mhB);
+  $("#cex").hidden = true; $("#btnC").hidden = false;
+  go(1);
+}
+
+$("#abrir").addEventListener("click", abrir);
+$("#obs").addEventListener("click", () => go(2));
+$("#ctrls").addEventListener("click", e => { const b = e.target.closest(".ct"); if (b) setModo(b.dataset.cat); });
+$("#qc").addEventListener("click", e => { if (e.target.closest("#rev")) revelar(); });
+$("#limpar").addEventListener("click", () => setModo(null));
+$("#btnA").addEventListener("click", () => mostrar("a"));
+$("#btnB").addEventListener("click", () => mostrar("b"));
+$("#btnC").addEventListener("click", comparar);
+$("#voltar").addEventListener("click", () => go(Math.max(1, st.tela - 1)));
+$("#avancar").addEventListener("click", passo);
+$("#reiniciar").addEventListener("click", reiniciar);
+$$(".tab").forEach(t => t.addEventListener("click", () => go(+t.dataset.go)));
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key;
+  if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); passo(); }
+  else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(Math.max(1, st.tela - 1)); }
+  else if (st.tela === 2 && /^[1-9]$/.test(k) && C.categorias[+k - 1]) setModo(C.categorias[+k - 1].id);
+  else if (st.tela === 2 && (k === "Escape" || k === "0")) setModo(null);
+});
+window.addEventListener("hashchange", () => { const n = HASH.indexOf(location.hash.slice(1)); if (n > 0 && n !== st.tela) go(n, false); });
+let tm; window.addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(ajustarTudo, 120); });
+if (document.fonts) document.fonts.ready.then(ajustarTudo);
+
+desenharPergunta();
+const n0 = HASH.indexOf(location.hash.slice(1));
+go(n0 > 0 ? n0 : 1, false);
+}
+</script>
+</body>
+</html>
